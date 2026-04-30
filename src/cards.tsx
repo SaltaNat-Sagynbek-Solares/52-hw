@@ -1,37 +1,36 @@
 import './cards.css'
-import CardDeck from "./lip/CardDeck.ts";
+import CardDeck from "./lib/CardDeck.ts";
+import Card from './lib/Card.ts';
+import {useState} from "react";
 
 const Cards = () => {
 
-    const props = {
-       rank: 'k',
-       suit: 'hearts'
+    const [cardDeck] = useState(() => new CardDeck());
+    const [cards, setCards] = useState<Card[]>([]);
+
+    const getSuit = (suit: string) => {
+        if (suit === 'hearts') return '♥';
+        if (suit === 'diams') return '♦';
+        if (suit === 'clubs') return '♣';
+        if (suit === 'spades') return '♠';
     }
 
-    const cardsClasses =`card rank-${props.rank} ${props.suit}`;
-
-    let cardSuit= '';
-
-    if(props.suit === 'hearts'){
-        cardSuit ='♥';
-    } else if(props.suit === 'diams'){
-        cardSuit = '♦';
-    } else if (props.suit === 'clubs'){
-        cardSuit = '♣';
-    } else {
-        cardSuit ='♠'
+    if (cards.length === 0) {
+        return (
+            <div className="btn-container">
+                <button className="btn" onClick={() => setCards(cardDeck.getCards(5))}> Deal the cards!</button>
+            </div>
+        )
     }
-
-    const cardDeck = new CardDeck();
-    console.log(cardDeck);
 
     return (
-
         <div className='playingCards faceImages'>
-            <span className={cardsClasses}>
-                <span className="rank">{props.rank.toUpperCase()}</span>
-                <span className="suit">{cardSuit}</span>
+            {cards.map((card, index) => (
+                <span className={`card rank-${card.rank.toLowerCase()} ${card.suit}`} key={index}>
+                <span className="rank">{card.rank.toUpperCase()}</span>
+                <span className="suit">{getSuit(card.suit)}</span>
             </span>
+            ))}
         </div>
     );
 };

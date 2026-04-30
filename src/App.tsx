@@ -4,16 +4,11 @@ import Cards from "./cards.tsx";
 
 const App = () => {
 
-  return (
-      <>
-          <Cards/>
-          <Cards/>
-          <Cards/>
-          <Cards/>
-
-
-      </>
-  )
+    return (
+        <>
+            <Cards/>
+        </>
+    )
 };
 
 export default App
